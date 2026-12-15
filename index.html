@@ -14,6 +14,43 @@
         <p>Manly Plastics, Inc.</p>
     </header>
 
+<section class="operator-panel" id="operator-panel">
+
+    <h2>Operator Authentication</h2>
+    <p>Authorized personnel only.</p>
+
+    <form id="operator-login-form">
+
+        <label for="operator-email">Email Address</label>
+        <input type="email"
+               id="operator-email"
+               placeholder="Enter operator email"
+               autocomplete="username"
+               required>
+
+        <label for="operator-password">Password</label>
+        <input type="password"
+               id="operator-password"
+               placeholder="Enter password"
+               autocomplete="current-password"
+               required>
+
+        <button type="submit" id="operator-login">
+            Login
+        </button>
+
+    </form>
+
+    <button id="operator-logout" hidden>
+        Logout
+    </button>
+
+    <p id="operator-status" role="status">
+        Operator not authenticated.
+    </p>
+
+</section>
+
     <main class="machine-container">
 
         <section class="display-section">
