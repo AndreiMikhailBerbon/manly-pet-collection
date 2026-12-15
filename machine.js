@@ -140,8 +140,11 @@ function updateButtons() {
 
 // OPERATOR AUTHENTICATION
 
+
 function setOperatorState(authenticated) {
     operatorAuthenticated = authenticated;
+
+    document.getElementById("operator-panel").hidden = authenticated;
 
     loginForm.hidden = authenticated;
     logoutButton.hidden = !authenticated;
