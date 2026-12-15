@@ -1,0 +1,245 @@
+
+/* =========================================
+   MANLY PLASTICS - PET COLLECTION SYSTEM
+   Website Styling
+   ========================================= */
+
+:root {
+    --primary: #e30613;
+    --primary-dark: #b90510;
+    --background: #f4f5f7;
+    --white: #ffffff;
+    --text: #252525;
+    --muted: #6b7280;
+    --border: #dfe3e8;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--background);
+    color: var(--text);
+}
+
+/* Header */
+
+header {
+    background: var(--white);
+    border-bottom: 4px solid var(--primary);
+    padding: 24px 32px;
+}
+
+header h1 {
+    margin: 0 0 6px;
+    font-size: 25px;
+}
+
+header p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* Main Layout */
+
+.machine-container {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
+    gap: 24px;
+    max-width: 1400px;
+    margin: 32px auto;
+    padding: 0 24px;
+}
+
+.display-section,
+.control-panel {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+h2 {
+    font-size: 18px;
+    margin: 0 0 18px;
+}
+
+/* Original Figma Machine Display */
+
+.machine-display {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 8 / 5;
+    background: white;
+    border: 8px solid #292929;
+    border-radius: 10px;
+    overflow: hidden;
+    container-type: inline-size;
+    margin: 0 auto;
+}
+
+#machine-screen {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* Dynamic Information Overlay */
+
+#screen-information {
+    position: absolute;
+    top: 30%;
+    left: 15%;
+    width: 70%;
+    color: #111111;
+    font-size: 3cqw;
+    font-weight: bold;
+    line-height: 1.4;
+    text-align: left;
+    pointer-events: none;
+    overflow-wrap: anywhere;
+}
+
+#screen-information p {
+    margin: 0 0 4px;
+}
+
+/* Hardware Simulation Panel */
+
+.control-panel > p {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.5;
+}
+
+.employee-input {
+    margin: 20px 0;
+}
+
+.employee-input label {
+    display: block;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+input:focus {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+/* Simulation Buttons */
+
+.controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+button {
+    padding: 13px 10px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--white);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+button:hover:not(:disabled) {
+    background: #f0f1f3;
+}
+
+button:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+#physical-button {
+    grid-column: 1 / -1;
+    background: var(--primary);
+    color: white;
+    border: none;
+    min-height: 48px;
+}
+
+#physical-button:hover:not(:disabled) {
+    background: var(--primary-dark);
+}
+
+#cancel {
+    color: var(--primary);
+}
+
+#reset {
+    grid-column: 1 / -1;
+    background: #292929;
+    color: white;
+}
+
+#reset:hover:not(:disabled) {
+    background: #444444;
+}
+
+button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* Machine Status */
+
+#machine-status {
+    margin-top: 20px;
+    padding: 12px;
+    background: #f4f5f7;
+    border-left: 4px solid var(--primary);
+    border-radius: 4px;
+    font-size: 13px;
+}
+
+/* Footer */
+
+footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    padding: 24px;
+}
+
+/* Responsive Layout */
+
+@media (max-width: 900px) {
+    .machine-container {
+        grid-template-columns: 1fr;
+        padding: 0 16px;
+    }
+
+    header {
+        padding: 20px;
+    }
+
+    header h1 {
+        font-size: 21px;
+    }
+
+    .display-section,
+    .control-panel {
+        padding: 16px;
+    }
+}
