@@ -323,3 +323,10 @@ footer {
         gap: 10px;
     }
 }
+
+
+/* Hide operator authentication after successful login */
+
+#operator-panel[hidden] {
+    display: none !important;
+}
