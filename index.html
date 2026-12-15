@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manly Plastics | PET Bottle Collection System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>PET Bottle Collection System</h1>
+        <p>Manly Plastics, Inc.</p>
+    </header>
+
+    <main class="machine-container">
+
+        <section class="display-section">
+            <h2>Machine Display</h2>
+
+            <div class="machine-display"
+                 style="position:relative; background:white; max-width:800px;">
+
+                <img id="machine-screen"
+                     src="petb/Welcome Screen.png"
+                     alt="Vending Machine Display"
+                     style="width:100%; display:block;">
+
+                <div id="screen-information"></div>
+
+            </div>
+        </section>
+
+        <section class="control-panel">
+            <h2>Hardware Simulation Panel</h2>
+            <p>Simulated physical machine controls</p>
+
+            <div class="employee-input">
+                <label for="employee-id">Employee ID</label>
+                <input type="text" id="employee-id"
+                       placeholder="Enter Employee ID">
+            </div>
+
+            <div class="controls">
+                <button id="scan-id">Tap Employee ID</button>
+                <button id="guest-mode">Guest Mode</button>
+                <button id="insert-pet">Insert PET Bottle</button>
+                <button id="insert-invalid">Insert Invalid Bottle</button>
+                <button id="physical-button">Press Physical Button</button>
+                <button id="remove-bottle">Remove Bottle</button>
+                <button id="cancel">Cancel</button>
+                <button id="reset">Restart Machine</button>
+            </div>
+
+            <p id="machine-status" role="status">System initializing...</p>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Manly Plastics, Inc. | System Prototype</p>
+    </footer>
+
+    <script src="machine.js" defer></script>
+
+</body>
+</html>
