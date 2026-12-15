@@ -681,10 +681,21 @@ function renderMonthlyChart() {
 
 // COLLECTION DISTRIBUTION CHART
 
+
 function renderDistributionChart() {
     if (distributionChart) distributionChart.destroy();
 
     const totals = calculateTotals(filteredRecords);
+
+    const total = totals.totalBottles;
+
+    const employeePercent = total > 0
+        ? (totals.employeeBottles / total * 100).toFixed(2)
+        : "0.00";
+
+    const guestPercent = total > 0
+        ? (totals.guestBottles / total * 100).toFixed(2)
+        : "0.00";
 
     distributionChart = new Chart(
         document.getElementById("distribution-chart"),
@@ -693,8 +704,8 @@ function renderDistributionChart() {
 
             data: {
                 labels: [
-                    "Employee Deposits",
-                    "Guest Deposits"
+                    "Employee Deposits (" + employeePercent + "%)",
+                    "Guest Deposits (" + guestPercent + "%)"
                 ],
 
                 datasets: [{
@@ -719,9 +730,69 @@ function renderDistributionChart() {
                 plugins: {
                     legend: {
                         position: "bottom"
+                    },
+
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return context.label +
+                                    ": " + context.raw +
+                                    " bottle(s)";
+                            }
+                        }
                     }
                 }
-            }
+            },
+
+            plugins: [{
+                id: "distributionLabels",
+
+                afterDatasetsDraw(chart) {
+                    const { ctx, chartArea } = chart;
+
+                    ctx.save();
+
+                    const percentages = [
+                        employeePercent,
+                        guestPercent
+                    ];
+
+                    chart.getDatasetMeta(0).data.forEach(
+                        (arc, index) => {
+                            if (Number(percentages[index]) < 5) return;
+
+                            const position = arc.tooltipPosition();
+
+                            ctx.font = "bold 13px Arial";
+                            ctx.fillStyle = "#ffffff";
+                            ctx.textAlign = "center";
+                            ctx.textBaseline = "middle";
+
+                            ctx.fillText(
+                                percentages[index] + "%",
+                                position.x,
+                                position.y
+                            );
+                        }
+                    );
+
+                    const x = (chartArea.left + chartArea.right) / 2;
+                    const y = (chartArea.top + chartArea.bottom) / 2;
+
+                    ctx.textAlign = "center";
+                    ctx.textBaseline = "middle";
+
+                    ctx.font = "bold 30px Arial";
+                    ctx.fillStyle = "#252525";
+                    ctx.fillText(formatNumber(total), x, y - 10);
+
+                    ctx.font = "12px Arial";
+                    ctx.fillStyle = "#6b7280";
+                    ctx.fillText("Total Bottles", x, y + 15);
+
+                    ctx.restore();
+                }
+            }]
         }
     );
 }
