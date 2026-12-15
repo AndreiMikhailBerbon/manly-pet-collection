@@ -243,3 +243,83 @@ footer {
         padding: 16px;
     }
 }
+
+
+/* Operator Authentication Panel */
+
+.operator-panel {
+    max-width: 1352px;
+    margin: 24px auto 0;
+    width: calc(100% - 48px);
+    padding: 20px 24px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.operator-panel h2 {
+    margin-bottom: 6px;
+}
+
+.operator-panel > p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+#operator-login-form {
+    display: grid;
+    grid-template-columns: 100px 1fr 80px 1fr auto;
+    align-items: center;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+#operator-login-form label {
+    font-size: 13px;
+    font-weight: bold;
+}
+
+#operator-login {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 13px 28px;
+}
+
+#operator-login:hover:not(:disabled) {
+    background: var(--primary-dark);
+}
+
+#operator-logout {
+    background: #292929;
+    color: white;
+    padding: 10px 24px;
+}
+
+#operator-status {
+    margin-top: 16px;
+    margin-bottom: 0;
+    padding: 12px;
+    background: var(--background);
+    border-left: 4px solid var(--primary);
+    border-radius: 4px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* Responsive Operator Panel */
+
+@media (max-width: 900px) {
+    .operator-panel {
+        width: calc(100% - 32px);
+        padding: 16px;
+    }
+
+    #operator-login-form {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+}
