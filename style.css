@@ -330,3 +330,36 @@ footer {
 #operator-panel[hidden] {
     display: none !important;
 }
+
+
+
+/* Administrative Dashboard Button */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.dashboard-link {
+    display: inline-block;
+    padding: 12px 20px;
+    background: #e30613;
+    color: #ffffff;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    transition: background 0.2s;
+}
+
+.dashboard-link:hover {
+    background: #b8050f;
+}
+
+.dashboard-link:focus-visible {
+    outline: 2px solid #e30613;
+    outline-offset: 4px;
+}
