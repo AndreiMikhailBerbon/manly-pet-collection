@@ -3,7 +3,7 @@
    MANLY PLASTICS - PET COLLECTION SYSTEM
    Administrative Dashboard Logic
    ========================================= */
-
+ 
 // SYSTEM CONFIGURATION
 
 const OPERATOR_ID =
